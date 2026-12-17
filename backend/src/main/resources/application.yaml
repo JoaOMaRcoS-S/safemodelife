@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: safemodelife
+  # Lê o .env da raiz do repositório (um nível acima de backend/).
+  # Em produção (semana 4) as mesmas variáveis vêm do docker-compose.
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../.env[.properties]
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5434/${POSTGRES_DB}}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+server:
+  port: 8080
+  error:
+    include-stacktrace: never
